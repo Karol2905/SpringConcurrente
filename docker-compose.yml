@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  microspringboot:
+    build: .
+    container_name: microspringboot
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/status || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
